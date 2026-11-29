@@ -5,8 +5,9 @@ empty `pgdata` volume. Every schema change after that goes here, as a numbered
 SQL file, applied in order:
 
 ```
-001_add_metrics_columns.sql
-002_...
+001_rename_area_km2_to_area_m2.sql
+002_add_metrics_columns.sql
+003_...
 ```
 
 - Make each file safe to run again, for example
@@ -17,5 +18,5 @@ SQL file, applied in order:
 Apply a migration to the running database:
 
 ```
-docker exec -i datapath psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 < database_geo/migrations/001_add_metrics_columns.sql
+docker exec -i datapath psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 < database_geo/migrations/002_add_metrics_columns.sql
 ```
