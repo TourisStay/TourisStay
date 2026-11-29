@@ -32,6 +32,8 @@ services:
       DATA_DIR: /data
     volumes:
       - ./data:/data
+      # SQL run by etl scripts (e.g. aggregate_calendar.py); /app/.. resolves here.
+      - ./database_geo:/database_geo:ro
     depends_on:
       db:
         condition: service_healthy
