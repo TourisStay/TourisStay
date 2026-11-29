@@ -76,3 +76,8 @@ tmp/
 *.swo
 .DS_Store
 Thumbs.db
+# ---------- Additional OS and editor files ----------
+desktop.ini
+ehthumbs.db
+._*
+*~
