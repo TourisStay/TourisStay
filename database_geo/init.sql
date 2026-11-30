@@ -72,6 +72,7 @@ CREATE TABLE IF NOT EXISTS public.dim_listings (
     license_status  text,
     geom            geometry(Point, 4326),
     price           numeric,
+    availability_365 integer,
     CONSTRAINT dim_listings_pk PRIMARY KEY (country, city, listing_id),
     CONSTRAINT dim_listings_host_fk FOREIGN KEY (country, city, host_id)
         REFERENCES public.dim_hosts (country, city, host_id),
@@ -83,7 +84,9 @@ CREATE TABLE IF NOT EXISTS public.dim_listings (
         geom IS NULL OR (ST_X(geom) BETWEEN -180 AND 180
                          AND ST_Y(geom) BETWEEN -90 AND 90)),
     CONSTRAINT dim_listings_price_chk CHECK (price >= 0),
-    CONSTRAINT dim_listings_minimum_nights_chk CHECK (minimum_nights >= 0)
+    CONSTRAINT dim_listings_minimum_nights_chk CHECK (minimum_nights >= 0),
+    CONSTRAINT dim_listings_availability_365_chk
+        CHECK (availability_365 BETWEEN 0 AND 365)
 );
 
 CREATE TABLE IF NOT EXISTS public.fact_calendar_365 (
@@ -112,7 +115,7 @@ CREATE TABLE IF NOT EXISTS public.fact_calendar_365 (
 
 -- The Data Scientist adds the model columns to this table, through ALTER TABLE
 -- statements in numbered files in database_geo/migrations/ (for example
--- 002_add_metrics_columns.sql). Do not add model columns here.
+-- 003_add_metrics_columns.sql). Do not add model columns here.
 CREATE TABLE IF NOT EXISTS public.fact_listing_metrics (
     country     text   NOT NULL,
     city        text   NOT NULL,
@@ -326,6 +329,8 @@ COMMENT ON TABLE staging.calendar_365 IS
 
 COMMENT ON COLUMN public.dim_neighbourhoods.area_m2 IS
     'Land area of the neighbourhood in square metres (task B3); NULL when no land is left or before B3 has run.';
+COMMENT ON COLUMN public.dim_listings.availability_365 IS
+    'Days available in the next 365 days (0-365) from the listings file; NULL if missing or invalid.';
 COMMENT ON COLUMN public.fact_calendar_365.month IS
     'First day of the month.';
 COMMENT ON COLUMN public.fact_calendar_365.avg_price IS
