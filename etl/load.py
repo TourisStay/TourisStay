@@ -65,6 +65,7 @@ SOURCE_COLUMNS = {
         "minimum_nights": "minimum_nights",
         "license_status": "license",      # the category column produced by A2
         "price": "price",
+        "availability_365": "availability_365",   # integer 0-365, else NULL
         "longitude": "longitude",         # -> geom
         "latitude": "latitude",           # -> geom
     },
@@ -303,6 +304,20 @@ def load_dim_hosts(conn, listings: pd.DataFrame) -> dict:
     return info
 
 
+def to_availability_365(s: pd.Series) -> tuple[pd.Series, dict]:
+    """Integer 0-365, else NULL. Returns the values and the NULL counts by reason."""
+    text = s.astype("string").str.strip()
+    empty = text.isna() | text.eq("")
+    num = pd.to_numeric(text.where(~empty), errors="coerce")
+    non_numeric = ~empty & (num.isna() | (num % 1 != 0))     # includes non-whole numbers
+    out_of_range = ~empty & ~non_numeric & ((num < 0) | (num > 365))
+    ok = ~empty & ~non_numeric & ~out_of_range
+    values = pd.Series(pd.NA, index=s.index, dtype="Int64")
+    values[ok] = num[ok].astype("int64")
+    return values, {"empty": int(empty.sum()), "non_numeric": int(non_numeric.sum()),
+                    "out_of_range": int(out_of_range.sum())}
+
+
 def load_dim_listings(conn, listings: pd.DataFrame, known_nb: set) -> dict:
     m = SOURCE_COLUMNS["dim_listings"]
     df = listings[["country", "city"] + list(m.values())].rename(
@@ -320,22 +335,27 @@ def load_dim_listings(conn, listings: pd.DataFrame, known_nb: set) -> dict:
                  .sort_values(ascending=False).head(20))
     df.loc[bad_nb, "neighbourhood"] = None
 
+    avail, avail_nulls = to_availability_365(df["availability_365"])
+    df["availability_365"] = avail
+
     lon, lat = df["longitude"], df["latitude"]
     has_xy = lon.notna() & lat.notna()
     geoms = [hex_ewkb(shapely.Point(x, y)) if ok else None
              for x, y, ok in zip(lon, lat, has_xy)]
     rows = [(r.country, r.city, int(r.listing_id), py(r.host_id), py(r.neighbourhood),
              py(r.name), py(r.room_type), py(r.minimum_nights), py(r.license_status),
-             g, py(r.price))
+             g, py(r.price), py(r.availability_365))
             for r, g in zip(df.itertuples(index=False), geoms)]
     ins, upd = upsert(conn, "public.dim_listings",
                       ["country", "city", "listing_id", "host_id", "neighbourhood", "name",
-                       "room_type", "minimum_nights", "license_status", "geom", "price"],
+                       "room_type", "minimum_nights", "license_status", "geom", "price",
+                       "availability_365"],
                       ["country", "city", "listing_id"], rows,
-                      template="(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s::geometry, %s)")
+                      template="(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s::geometry, %s, %s)")
     return {"rows_read": len(df), "inserted": ins, "updated": upd, "skipped": {},
             "per_city": per_city(df), "unknown_to_null": unknown,
             "geom_null_missing_coordinate": int((~has_xy).sum()),
+            "availability_365_set_to_null": avail_nulls,
             "neighbourhood_set_to_null": {
                 "count": int(bad_nb.sum()), "per_city": nb_by_city,
                 "examples": nb_examples,
@@ -479,6 +499,9 @@ def render_markdown(report: dict) -> str:
                            for e in nb["examples"]])
         L += [f"dim_listings rows with NULL geom (missing coordinate): "
               f"{fmt(T['public.dim_listings']['geom_null_missing_coordinate'])}", ""]
+        a = T["public.dim_listings"].get("availability_365_set_to_null", {})
+        L += ["availability_365 set to NULL: "
+              + ", ".join(f"{k.replace('_', ' ')} {fmt(v)}" for k, v in a.items()), ""]
     if "public.dim_cities" in T:
         L += ["## Snapshot date per city", ""]
         L += md_table(["City", "Snapshot date", "Source"],
