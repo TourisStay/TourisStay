@@ -81,3 +81,7 @@ desktop.ini
 ehthumbs.db
 ._*
 *~
+
+# ---------- Database dumps and exports (never committed) ----------
+*.dump
+data/exports/
