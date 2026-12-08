@@ -11,7 +11,9 @@
 --     or license_status count in the denominator, never in a numerator.
 --   * A ratio whose denominator is zero is NULL, never 0.
 --   * No medians (Power BI computes them from vw_listings), no geometry
---     columns, and nothing reads fact_listing_metrics.
+--     columns. Only vw_listing_metrics, vw_metrics_summary and
+--     vw_cluster_summary read fact_listing_metrics, always through a LEFT JOIN
+--     from dim_listings, so listings without metrics stay in.
 --   * Every view has a unique index on its grain, so it can be refreshed
 --     CONCURRENTLY. Grains with nullable columns use NULLS NOT DISTINCT.
 -- =============================================================================
@@ -21,6 +23,10 @@ DROP MATERIALIZED VIEW IF EXISTS public.vw_kpi_summary CASCADE;
 DROP MATERIALIZED VIEW IF EXISTS public.vw_neighbourhood_density CASCADE;
 DROP MATERIALIZED VIEW IF EXISTS public.vw_host_concentration CASCADE;
 DROP MATERIALIZED VIEW IF EXISTS public.vw_price_calendar CASCADE;
+DROP MATERIALIZED VIEW IF EXISTS public.vw_listing_metrics CASCADE;
+DROP MATERIALIZED VIEW IF EXISTS public.vw_metrics_summary CASCADE;
+DROP MATERIALIZED VIEW IF EXISTS public.vw_cluster_summary CASCADE;
+DROP MATERIALIZED VIEW IF EXISTS public.vw_seasonality CASCADE;
 
 
 -- -----------------------------------------------------------------------------
@@ -204,11 +210,158 @@ COMMENT ON MATERIALIZED VIEW public.vw_price_calendar IS
 
 
 -- -----------------------------------------------------------------------------
+-- vw_listing_metrics: one row per listing with its model outputs
+-- (fact_listing_metrics, from modeling/run_models.py). Metrics are NULL for
+-- listings without a metrics row. RevPAL is in local currency.
+-- -----------------------------------------------------------------------------
+CREATE MATERIALIZED VIEW public.vw_listing_metrics AS
+SELECT l.country,
+       l.city,
+       l.listing_id,
+       l.neighbourhood,
+       l.room_type,
+       h.host_category,
+       l.license_status,
+       l.price,
+       (l.price IS NOT NULL)        AS is_active,
+       m.est_occupancy,
+       m.est_booked_nights_month,
+       m.revpal,
+       m.price_cluster,
+       m.compliance_flag
+FROM public.dim_listings l
+LEFT JOIN public.dim_hosts h
+       ON h.country = l.country AND h.city = l.city AND h.host_id = l.host_id
+LEFT JOIN public.fact_listing_metrics m
+       ON m.country = l.country AND m.city = l.city AND m.listing_id = l.listing_id
+WITH DATA;
+
+CREATE UNIQUE INDEX vw_listing_metrics_grain_uix
+    ON public.vw_listing_metrics (country, city, listing_id);
+
+COMMENT ON MATERIALIZED VIEW public.vw_listing_metrics IS
+    'One row per listing with estimated occupancy, booked nights, RevPAL (local currency), per-city price cluster and compliance flag; NULL metrics when not computed.';
+
+
+-- -----------------------------------------------------------------------------
+-- vw_metrics_summary: model outputs of active listings per (country, city,
+-- neighbourhood, room_type). Averages are over listings with a value;
+-- compliance_unknown counts NULL flags, including listings without metrics.
+-- -----------------------------------------------------------------------------
+CREATE MATERIALIZED VIEW public.vw_metrics_summary AS
+WITH a AS (
+    SELECT l.country, l.city, l.neighbourhood, l.room_type,
+           m.est_occupancy, m.revpal, m.compliance_flag
+    FROM public.dim_listings l
+    LEFT JOIN public.fact_listing_metrics m
+           ON m.country = l.country AND m.city = l.city AND m.listing_id = l.listing_id
+    WHERE l.price IS NOT NULL
+)
+SELECT country,
+       city,
+       neighbourhood,
+       room_type,
+       count(*)                                         AS active_listings,
+       count(est_occupancy)                             AS listings_with_occupancy,
+       round(avg(est_occupancy), 4)                     AS avg_occupancy,
+       round(avg(revpal), 2)                            AS avg_revpal,
+       sum(revpal)                                      AS total_est_monthly_revenue,
+       count(*) FILTER (WHERE compliance_flag)          AS compliance_true,
+       count(*) FILTER (WHERE NOT compliance_flag)      AS compliance_false,
+       count(*) FILTER (WHERE compliance_flag IS NULL)  AS compliance_unknown
+FROM a
+GROUP BY country, city, neighbourhood, room_type
+WITH DATA;
+
+CREATE UNIQUE INDEX vw_metrics_summary_grain_uix
+    ON public.vw_metrics_summary (country, city, neighbourhood, room_type) NULLS NOT DISTINCT;
+
+COMMENT ON MATERIALIZED VIEW public.vw_metrics_summary IS
+    'Active listings per neighbourhood and room type with mean occupancy and RevPAL (over listings with a value), total estimated monthly revenue (local currency) and compliance counts.';
+
+
+-- -----------------------------------------------------------------------------
+-- vw_cluster_summary: active listings per (country, city, price_cluster).
+-- Clusters are per city (0 = cheapest) and never comparable across cities;
+-- the NULL cluster holds listings without one.
+-- -----------------------------------------------------------------------------
+CREATE MATERIALIZED VIEW public.vw_cluster_summary AS
+WITH a AS (
+    SELECT l.country, l.city, l.price, m.price_cluster, m.est_occupancy, m.revpal
+    FROM public.dim_listings l
+    LEFT JOIN public.fact_listing_metrics m
+           ON m.country = l.country AND m.city = l.city AND m.listing_id = l.listing_id
+    WHERE l.price IS NOT NULL
+)
+SELECT country,
+       city,
+       price_cluster,
+       count(*)                         AS listing_count,
+       min(price)                       AS min_price,
+       max(price)                       AS max_price,
+       round(avg(price), 2)             AS avg_price,
+       round(avg(est_occupancy), 4)     AS avg_occupancy,
+       round(avg(revpal), 2)            AS avg_revpal
+FROM a
+GROUP BY country, city, price_cluster
+WITH DATA;
+
+CREATE UNIQUE INDEX vw_cluster_summary_grain_uix
+    ON public.vw_cluster_summary (country, city, price_cluster) NULLS NOT DISTINCT;
+
+COMMENT ON MATERIALIZED VIEW public.vw_cluster_summary IS
+    'Active listings per city price cluster (0 = cheapest, per city only) with price range, mean price, mean occupancy and mean RevPAL.';
+
+
+-- -----------------------------------------------------------------------------
+-- vw_seasonality: monthly price index per (country, city, room_type, month)
+-- from fact_calendar_365 (not from the metrics). Prices are weighted by priced
+-- days: avg_price_month = sum(avg_price * priced_days) / sum(priced_days) over
+-- the month's neighbourhoods; avg_price_year = the same over all months of the
+-- city and room type; seasonal_index = avg_price_month / avg_price_year, so
+-- its priced_days-weighted mean is 1. NULL where a denominator is zero.
+-- -----------------------------------------------------------------------------
+CREATE MATERIALIZED VIEW public.vw_seasonality AS
+WITH m AS (
+    SELECT country, city, room_type, month,
+           sum(avg_price * priced_days)                                AS price_sum,
+           coalesce(sum(priced_days) FILTER (WHERE avg_price IS NOT NULL), 0) AS priced_days
+    FROM public.fact_calendar_365
+    GROUP BY country, city, room_type, month
+),
+y AS (
+    SELECT m.*,
+           price_sum / nullif(priced_days, 0)                          AS month_price,
+           sum(price_sum) OVER w / nullif(sum(priced_days) OVER w, 0)  AS year_price
+    FROM m
+    WINDOW w AS (PARTITION BY country, city, room_type)
+)
+SELECT country,
+       city,
+       room_type,
+       month,
+       priced_days,
+       round(month_price, 2)                              AS avg_price_month,
+       round(year_price, 2)                               AS avg_price_year,
+       round(month_price / nullif(year_price, 0), 6)      AS seasonal_index
+FROM y
+WITH DATA;
+
+CREATE UNIQUE INDEX vw_seasonality_grain_uix
+    ON public.vw_seasonality (country, city, room_type, month) NULLS NOT DISTINCT;
+
+COMMENT ON MATERIALIZED VIEW public.vw_seasonality IS
+    'Monthly price index per city and room type from fact_calendar_365: priced-days-weighted month price, year price and seasonal_index = month / year (weighted mean 1).';
+
+
+-- -----------------------------------------------------------------------------
 -- Read-only access for Power BI (template; no role is created here).
 -- Replace <powerbi_reader> with an existing role, then run:
 --
 -- GRANT USAGE ON SCHEMA public TO <powerbi_reader>;
 -- GRANT SELECT ON public.vw_listings, public.vw_kpi_summary,
 --                 public.vw_neighbourhood_density, public.vw_host_concentration,
---                 public.vw_price_calendar TO <powerbi_reader>;
+--                 public.vw_price_calendar, public.vw_listing_metrics,
+--                 public.vw_metrics_summary, public.vw_cluster_summary,
+--                 public.vw_seasonality TO <powerbi_reader>;
 -- -----------------------------------------------------------------------------

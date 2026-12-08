@@ -26,6 +26,10 @@ VIEWS = [
     "public.vw_neighbourhood_density",
     "public.vw_host_concentration",
     "public.vw_price_calendar",
+    "public.vw_listing_metrics",
+    "public.vw_metrics_summary",
+    "public.vw_cluster_summary",
+    "public.vw_seasonality",
 ]
 
 

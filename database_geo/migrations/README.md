@@ -13,8 +13,8 @@ SQL file, applied in order:
 
 - Make each file safe to run again, for example
   `ALTER TABLE public.fact_listing_metrics ADD COLUMN IF NOT EXISTS ...`.
-- The model columns of `public.fact_listing_metrics` are added here by the
-  Data Scientist; `init.sql` creates only its key.
+- When a migration adds or changes a column, make the same change in
+  `init.sql`, so a fresh database matches a migrated one.
 
 Apply a migration to the running database:
 
