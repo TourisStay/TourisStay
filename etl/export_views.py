@@ -12,8 +12,8 @@ streamed with COPY ... TO STDOUT, so a view never has to fit in memory, and the
 geojson column is written in full.
 
 Before exporting, every view must exist and be populated, and the views must
-not be stale: vw_listings must have as many rows as dim_listings, and
-vw_price_calendar as many as fact_calendar_365. Otherwise the run stops with
+not be stale: vw_listings and vw_listing_metrics must have as many rows as
+dim_listings, and vw_price_calendar as many as fact_calendar_365. Otherwise the run stops with
 "refresh needed" unless --allow-stale is passed.
 
 Read-only: runs in a READ ONLY, REPEATABLE READ transaction, so every file and
@@ -44,9 +44,14 @@ VIEWS = [
     "vw_neighbourhood_density",
     "vw_host_concentration",
     "vw_price_calendar",
+    "vw_listing_metrics",
+    "vw_metrics_summary",
+    "vw_cluster_summary",
+    "vw_seasonality",
 ]
 # (view, base table it must match row for row)
-STALENESS_CHECKS = [("vw_listings", "dim_listings"), ("vw_price_calendar", "fact_calendar_365")]
+STALENESS_CHECKS = [("vw_listings", "dim_listings"), ("vw_listing_metrics", "dim_listings"),
+                    ("vw_price_calendar", "fact_calendar_365")]
 REFRESH_HINT = "docker compose run --rm etl-pipeline python refresh_views.py"
 
 

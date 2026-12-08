@@ -113,14 +113,24 @@ CREATE TABLE IF NOT EXISTS public.fact_calendar_365 (
     CONSTRAINT fact_calendar_365_rate_chk CHECK (availability_rate BETWEEN 0 AND 1)
 );
 
--- The Data Scientist adds the model columns to this table, through ALTER TABLE
--- statements in numbered files in database_geo/migrations/ (for example
--- 003_add_metrics_columns.sql). Do not add model columns here.
+-- Model outputs per listing, written by etl/load_metrics.py from
+-- modeling/run_models.py. The model columns were added to existing databases
+-- by migrations/003_add_metrics_columns.sql; keep both in sync.
 CREATE TABLE IF NOT EXISTS public.fact_listing_metrics (
-    country     text   NOT NULL,
-    city        text   NOT NULL,
-    listing_id  bigint NOT NULL,
+    country                  text   NOT NULL,
+    city                     text   NOT NULL,
+    listing_id               bigint NOT NULL,
+    est_occupancy            numeric(5,4),
+    est_booked_nights_month  numeric(6,2),
+    revpal                   numeric(12,2),
+    price_cluster            smallint,
+    compliance_flag          boolean,
+    computed_at              timestamptz,
     CONSTRAINT fact_listing_metrics_pk PRIMARY KEY (country, city, listing_id),
+    CONSTRAINT fact_listing_metrics_est_occupancy_chk CHECK (est_occupancy BETWEEN 0 AND 1),
+    CONSTRAINT fact_listing_metrics_est_booked_nights_chk CHECK (est_booked_nights_month BETWEEN 0 AND 30),
+    CONSTRAINT fact_listing_metrics_revpal_chk CHECK (revpal >= 0),
+    CONSTRAINT fact_listing_metrics_price_cluster_chk CHECK (price_cluster >= 0),
     CONSTRAINT fact_listing_metrics_listing_fk FOREIGN KEY (country, city, listing_id)
         REFERENCES public.dim_listings (country, city, listing_id)
 );
@@ -317,7 +327,7 @@ COMMENT ON TABLE public.dim_listings IS
 COMMENT ON TABLE public.fact_calendar_365 IS
     'Monthly calendar aggregates per city, neighbourhood and room type (no daily rows); filled by task B5.';
 COMMENT ON TABLE public.fact_listing_metrics IS
-    'Per-listing model outputs; only the key exists, the Data Scientist adds the model columns through database_geo/migrations/.';
+    'Per-listing model outputs: estimated occupancy, booked nights, RevPAL, per-city price cluster and compliance flag; filled by etl/load_metrics.py.';
 COMMENT ON TABLE staging.listings IS
     'Cleaned listings as in data/cleaned/listings.parquet (task A2), loaded by task B4; for debugging only, not copied to the cloud database.';
 COMMENT ON TABLE staging.reviews IS
@@ -339,3 +349,15 @@ COMMENT ON COLUMN public.fact_calendar_365.median_price IS
     'Median price over priced days only; NULL when the month has no priced days.';
 COMMENT ON COLUMN public.fact_calendar_365.availability_rate IS
     'available_days divided by the number of calendar days, between 0 and 1.';
+COMMENT ON COLUMN public.fact_listing_metrics.est_occupancy IS
+    'Estimated occupancy, San Francisco model: reviews_per_month / 0.50 * 3 nights / 30 days, capped at 1. NULL when reviews_per_month is missing.';
+COMMENT ON COLUMN public.fact_listing_metrics.est_booked_nights_month IS
+    'est_occupancy * 30: estimated booked nights in a 30-day month.';
+COMMENT ON COLUMN public.fact_listing_metrics.revpal IS
+    'Estimated gross revenue per listing for a 30-day month: est_occupancy * 30 * price, in the city''s local currency (not converted).';
+COMMENT ON COLUMN public.fact_listing_metrics.price_cluster IS
+    'K-Means price tier within the city (0 = cheapest); not comparable across cities. NULL for cities with fewer than 50 priced listings.';
+COMMENT ON COLUMN public.fact_listing_metrics.compliance_flag IS
+    'TRUE = unlicensed entire home available more than 90 days a year; FALSE = license known and not flagged; NULL = license unknown or the answer depends on a missing value.';
+COMMENT ON COLUMN public.fact_listing_metrics.computed_at IS
+    'UTC time of the run_models.py run that produced the row.';
