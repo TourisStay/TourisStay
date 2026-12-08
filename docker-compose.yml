@@ -1,0 +1,63 @@
+name: datapath
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: datapath
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER must be set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB must be set in .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database_geo/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      # $$ defers expansion to the container, which has these variables set.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - datapath-net
+
+  etl-pipeline:
+    build: ./etl
+    container_name: datapath-etl
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
+      # SQL run by etl scripts (e.g. aggregate_calendar.py); /app/.. resolves here.
+      - ./database_geo:/database_geo:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - datapath-net
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: datapath-pgadmin
+    profiles: ["tools"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - datapath-net
+
+networks:
+  datapath-net:
+
+volumes:
+  pgdata:

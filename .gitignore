@@ -76,3 +76,12 @@ tmp/
 *.swo
 .DS_Store
 Thumbs.db
+# ---------- Additional OS and editor files ----------
+desktop.ini
+ehthumbs.db
+._*
+*~
+
+# ---------- Database dumps and exports (never committed) ----------
+*.dump
+data/exports/
