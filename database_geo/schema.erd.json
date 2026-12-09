@@ -1,0 +1,3241 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "width": 2600,
+    "height": 2900,
+    "scrollTop": 0,
+    "scrollLeft": 0,
+    "zoomLevel": 0.6,
+    "show": 423,
+    "database": 16,
+    "databaseName": "datapath",
+    "tableNameCase": 1,
+    "columnNameCase": 1,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "relationshipOptimization": false,
+    "maxWidthComment": 200
+  },
+  "doc": {
+    "tableIds": [
+      "4fedc671-37e2-597c-8688-e940051722ce",
+      "e6f30c40-0988-5657-8db9-e77ce5d28b2a",
+      "fdb39390-a52c-5560-ac54-a4214e1bd712",
+      "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+      "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+      "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+      "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+      "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+      "23dc581e-3c88-5a32-b083-105ab1e54d75",
+      "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+      "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+      "20276be1-3b4e-500a-8832-3b64669b2b7a",
+      "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+      "d051be43-1e1f-510e-806b-a4afa51161d8",
+      "65cea627-187e-5692-99e0-2e69fef9b2c9"
+    ],
+    "relationshipIds": [
+      "7f4c405a-ae04-5909-8c21-1f8fc85d2d27",
+      "8324278d-0a6b-51b7-beb4-c85037734c38",
+      "4796aef2-39db-541e-b17e-afc3c0a06f30",
+      "57615290-7490-526a-88f0-8b559fa1444b",
+      "bd53b998-fa3f-57d0-b458-5fc77148dfd5",
+      "01cd5114-d511-51ff-98fc-3fab8031d4aa"
+    ],
+    "indexIds": [],
+    "memoIds": [
+      "9fa57e81-08b8-54b1-af4c-2f5ea0b3a6a1",
+      "40041e4b-5496-5506-8ded-9160e9912ab6",
+      "5f7fb29c-39cc-55e6-96da-ed333f5de427"
+    ],
+    "tableGroupIds": []
+  },
+  "collections": {
+    "tableEntities": {
+      "4fedc671-37e2-597c-8688-e940051722ce": {
+        "id": "4fedc671-37e2-597c-8688-e940051722ce",
+        "name": "dim_cities",
+        "comment": "One row per city with its Inside Airbnb snapshot date; filled by task B4.",
+        "columnIds": [
+          "c28981a2-93d0-52b6-b7e2-ba9dd9f67969",
+          "c92a609d-3d10-57c8-8050-2b8ad8818a96",
+          "b2e6fb4a-8930-567e-b190-c8aa3e055778"
+        ],
+        "seqColumnIds": [
+          "c28981a2-93d0-52b6-b7e2-ba9dd9f67969",
+          "c92a609d-3d10-57c8-8050-2b8ad8818a96",
+          "b2e6fb4a-8930-567e-b190-c8aa3e055778"
+        ],
+        "ui": {
+          "x": 80,
+          "y": 80,
+          "zIndex": 2,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#4a90d9"
+        }
+      },
+      "e6f30c40-0988-5657-8db9-e77ce5d28b2a": {
+        "id": "e6f30c40-0988-5657-8db9-e77ce5d28b2a",
+        "name": "dim_hosts",
+        "comment": "One row per host per city with listing count and Individual/Commercial category; filled by task B4.",
+        "columnIds": [
+          "90df698f-4de6-5212-a561-26e0ca543841",
+          "12d2d9fc-36ac-56ec-9b52-f2d9663dd1ac",
+          "ac550299-05bb-5467-b613-6ad0b8ee2263",
+          "01fd50ce-ce0a-5477-b55f-5398cf51d608",
+          "9b8f1f48-584d-54e6-b82c-3db655ee4b45"
+        ],
+        "seqColumnIds": [
+          "90df698f-4de6-5212-a561-26e0ca543841",
+          "12d2d9fc-36ac-56ec-9b52-f2d9663dd1ac",
+          "ac550299-05bb-5467-b613-6ad0b8ee2263",
+          "01fd50ce-ce0a-5477-b55f-5398cf51d608",
+          "9b8f1f48-584d-54e6-b82c-3db655ee4b45"
+        ],
+        "ui": {
+          "x": 760,
+          "y": 80,
+          "zIndex": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#4a90d9"
+        }
+      },
+      "fdb39390-a52c-5560-ac54-a4214e1bd712": {
+        "id": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "dim_listings",
+        "comment": "One row per listing per city with host, neighbourhood, room type, license status, location and price; filled by task B4.",
+        "columnIds": [
+          "2ad5f374-04b3-519d-9ede-2641bef82286",
+          "ef0a5d29-060c-5d26-8307-696acdbec225",
+          "bdc19f8e-1cc2-5778-a159-a652e6c085ca",
+          "f92bc449-963a-5629-af52-46da304910f9",
+          "10760e5b-c48a-50f0-aa3a-9c7bbd610ab1",
+          "db12c6e9-41e4-543c-881a-99aebb2f06a4",
+          "ad6f568e-966e-5b19-ad12-a3a5f1f676b2",
+          "4e71a069-7b1e-5f3e-8ede-7ce9774fbf3b",
+          "27164e94-f3d9-59ec-850e-1695284fe581",
+          "50e99f5a-471e-503b-bef7-4a297eab6a82",
+          "5e447073-375a-5355-a3f2-0bcff7d5812d",
+          "58171722-3b49-5c06-add1-ef56f375fe3b"
+        ],
+        "seqColumnIds": [
+          "2ad5f374-04b3-519d-9ede-2641bef82286",
+          "ef0a5d29-060c-5d26-8307-696acdbec225",
+          "bdc19f8e-1cc2-5778-a159-a652e6c085ca",
+          "f92bc449-963a-5629-af52-46da304910f9",
+          "10760e5b-c48a-50f0-aa3a-9c7bbd610ab1",
+          "db12c6e9-41e4-543c-881a-99aebb2f06a4",
+          "ad6f568e-966e-5b19-ad12-a3a5f1f676b2",
+          "4e71a069-7b1e-5f3e-8ede-7ce9774fbf3b",
+          "27164e94-f3d9-59ec-850e-1695284fe581",
+          "50e99f5a-471e-503b-bef7-4a297eab6a82",
+          "5e447073-375a-5355-a3f2-0bcff7d5812d",
+          "58171722-3b49-5c06-add1-ef56f375fe3b"
+        ],
+        "ui": {
+          "x": 760,
+          "y": 420,
+          "zIndex": 4,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#4a90d9"
+        }
+      },
+      "233a25dd-b553-510e-9daf-1fdb179bb4e9": {
+        "id": "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+        "name": "dim_neighbourhoods",
+        "comment": "Neighbourhood polygons per city (2D MultiPolygon, EPSG:4326); filled by task B4 with area_m2 from task B3.",
+        "columnIds": [
+          "458780f1-78f2-5967-8585-a48c6d332ea6",
+          "1c09b7a0-dc09-5ade-a8da-b9e5c813eb16",
+          "0d789fff-e72f-5007-89f2-e57b29ee1199",
+          "218e9354-a88b-5393-8f0f-1fd08fe3133a",
+          "bf2b4dec-9391-59fb-bddb-dc929e1606bd"
+        ],
+        "seqColumnIds": [
+          "458780f1-78f2-5967-8585-a48c6d332ea6",
+          "1c09b7a0-dc09-5ade-a8da-b9e5c813eb16",
+          "0d789fff-e72f-5007-89f2-e57b29ee1199",
+          "218e9354-a88b-5393-8f0f-1fd08fe3133a",
+          "bf2b4dec-9391-59fb-bddb-dc929e1606bd"
+        ],
+        "ui": {
+          "x": 80,
+          "y": 420,
+          "zIndex": 5,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#4a90d9"
+        }
+      },
+      "2ba8ae50-531e-55c1-8e54-c113afb943c5": {
+        "id": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "fact_calendar_365",
+        "comment": "Monthly calendar aggregates per city, neighbourhood and room type (no daily rows); filled by task B5.",
+        "columnIds": [
+          "fd094a0b-6f3a-53b1-adde-cc28c9a78c7e",
+          "f2fa9836-48bb-592f-b761-46c3c1e2e402",
+          "386e91ed-91bf-5a11-86ed-310e1ffdad96",
+          "1bd2d533-758a-5e40-a977-801c414dcd09",
+          "c959f5dd-56cf-5535-b655-194d078354f4",
+          "0f76d76e-4bba-51c1-8339-c58e47bd4ba3",
+          "817d0c9e-d28d-5b11-9e3c-0637f6180d5d",
+          "5448f078-d413-5d86-a818-86270b800822",
+          "6915ec9d-ae00-5ad9-a357-00c65ab8dbbd",
+          "09149068-d9b5-5045-abf8-498c0eac8fd4",
+          "10b3ea4c-cd0a-5f5a-bbdf-02efecac1e81"
+        ],
+        "seqColumnIds": [
+          "fd094a0b-6f3a-53b1-adde-cc28c9a78c7e",
+          "f2fa9836-48bb-592f-b761-46c3c1e2e402",
+          "386e91ed-91bf-5a11-86ed-310e1ffdad96",
+          "1bd2d533-758a-5e40-a977-801c414dcd09",
+          "c959f5dd-56cf-5535-b655-194d078354f4",
+          "0f76d76e-4bba-51c1-8339-c58e47bd4ba3",
+          "817d0c9e-d28d-5b11-9e3c-0637f6180d5d",
+          "5448f078-d413-5d86-a818-86270b800822",
+          "6915ec9d-ae00-5ad9-a357-00c65ab8dbbd",
+          "09149068-d9b5-5045-abf8-498c0eac8fd4",
+          "10b3ea4c-cd0a-5f5a-bbdf-02efecac1e81"
+        ],
+        "ui": {
+          "x": 80,
+          "y": 760,
+          "zIndex": 6,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#e8973a"
+        }
+      },
+      "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf": {
+        "id": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "fact_listing_metrics",
+        "comment": "Per-listing model outputs: estimated occupancy, booked nights, RevPAL, per-city price cluster and compliance flag; filled by etl/load_metrics.py.",
+        "columnIds": [
+          "177be077-dffe-5b38-9554-b64359b12273",
+          "48505bac-483d-5a39-8294-e80f01b189ad",
+          "7fb55682-88ab-5b21-ac43-3e6c89d6f9b9",
+          "b76a3a2c-8a2b-5df0-b613-16a4654158a8",
+          "5d5ca48d-5818-500e-9d29-13f188c39a66",
+          "e01514a4-0b6e-5f84-b1f4-6363f9d2e00c",
+          "6a70ac2e-73cf-511d-ab21-3a42a6ef5835",
+          "3d12cd79-cd79-5d2b-acdd-27e7787f98c9",
+          "3011eca5-26b4-5d9b-933f-c2f8a250078e"
+        ],
+        "seqColumnIds": [
+          "177be077-dffe-5b38-9554-b64359b12273",
+          "48505bac-483d-5a39-8294-e80f01b189ad",
+          "7fb55682-88ab-5b21-ac43-3e6c89d6f9b9",
+          "b76a3a2c-8a2b-5df0-b613-16a4654158a8",
+          "5d5ca48d-5818-500e-9d29-13f188c39a66",
+          "e01514a4-0b6e-5f84-b1f4-6363f9d2e00c",
+          "6a70ac2e-73cf-511d-ab21-3a42a6ef5835",
+          "3d12cd79-cd79-5d2b-acdd-27e7787f98c9",
+          "3011eca5-26b4-5d9b-933f-c2f8a250078e"
+        ],
+        "ui": {
+          "x": 1440,
+          "y": 420,
+          "zIndex": 7,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#e8973a"
+        }
+      },
+      "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8": {
+        "id": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "vw_cluster_summary",
+        "comment": "MATERIALIZED VIEW (key icon = grain). Active listings per city price cluster (0 = cheapest, per city only) with price range, mean price, mean occupancy and mean RevPAL.",
+        "columnIds": [
+          "2a1b3bcc-5477-5dee-8690-b7b688dc5e9e",
+          "29400bfc-4ba8-56a3-afa0-8957935e753d",
+          "478b32b9-c6f9-5594-b17b-5e5da7efc8e7",
+          "bcb91e3f-afea-5a7a-956c-a15295b4037d",
+          "226de65c-eddb-5f64-9df7-57a27ce2ef77",
+          "3e6f6406-a1ee-5c96-8295-72a000b9c68b",
+          "6c0ec00a-649e-5019-a247-ed43ed83ed1d",
+          "8eba184c-0998-5057-b327-7f228ede85ff",
+          "ea389637-223a-56a0-8c1e-117cef39e804"
+        ],
+        "seqColumnIds": [
+          "2a1b3bcc-5477-5dee-8690-b7b688dc5e9e",
+          "29400bfc-4ba8-56a3-afa0-8957935e753d",
+          "478b32b9-c6f9-5594-b17b-5e5da7efc8e7",
+          "bcb91e3f-afea-5a7a-956c-a15295b4037d",
+          "226de65c-eddb-5f64-9df7-57a27ce2ef77",
+          "3e6f6406-a1ee-5c96-8295-72a000b9c68b",
+          "6c0ec00a-649e-5019-a247-ed43ed83ed1d",
+          "8eba184c-0998-5057-b327-7f228ede85ff",
+          "ea389637-223a-56a0-8c1e-117cef39e804"
+        ],
+        "ui": {
+          "x": 760,
+          "y": 2320,
+          "zIndex": 8,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#8c8c8c"
+        }
+      },
+      "2bc62777-1d34-5eb9-a7b6-d637b613cbdb": {
+        "id": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "vw_host_concentration",
+        "comment": "MATERIALIZED VIEW (key icon = grain). Active listings per neighbourhood split by host category and license status, full-time share and unlicensed entire homes available more than 90 days.",
+        "columnIds": [
+          "b990b223-31b5-5ec2-962a-0da592bc0084",
+          "e10e132b-585b-5e21-bc25-7c5c84376423",
+          "81ba9c48-310e-5d8f-8a5d-dc99c4b58a7f",
+          "3c39b5e8-208c-5bc0-8465-1fb50a580a9e",
+          "fe6caa6c-9624-5fb6-9a8e-713d71d019e9",
+          "75566d15-0203-5c73-8bc7-1bcf6bb19fa1",
+          "107b64a4-6e83-5c3e-98ff-cf85ab6b770a",
+          "c46a6718-04d5-545f-853b-9e64a87bce55",
+          "f2eb0c8a-fae5-59b5-84c6-1977884107d5",
+          "c980b9ff-35ce-5138-9647-31accf12f1f8",
+          "ec6b1faa-a575-57af-8fb8-a4dffca43dcf",
+          "6392c90e-83c0-5daa-a0a3-7cd039a606a0",
+          "b45d2510-e37d-538d-b5a8-f74f38b95776",
+          "f60afea6-adcf-5569-957d-f938ad5630ed",
+          "f7e9e4df-2676-50fc-978c-40d9a3637ef5"
+        ],
+        "seqColumnIds": [
+          "b990b223-31b5-5ec2-962a-0da592bc0084",
+          "e10e132b-585b-5e21-bc25-7c5c84376423",
+          "81ba9c48-310e-5d8f-8a5d-dc99c4b58a7f",
+          "3c39b5e8-208c-5bc0-8465-1fb50a580a9e",
+          "fe6caa6c-9624-5fb6-9a8e-713d71d019e9",
+          "75566d15-0203-5c73-8bc7-1bcf6bb19fa1",
+          "107b64a4-6e83-5c3e-98ff-cf85ab6b770a",
+          "c46a6718-04d5-545f-853b-9e64a87bce55",
+          "f2eb0c8a-fae5-59b5-84c6-1977884107d5",
+          "c980b9ff-35ce-5138-9647-31accf12f1f8",
+          "ec6b1faa-a575-57af-8fb8-a4dffca43dcf",
+          "6392c90e-83c0-5daa-a0a3-7cd039a606a0",
+          "b45d2510-e37d-538d-b5a8-f74f38b95776",
+          "f60afea6-adcf-5569-957d-f938ad5630ed",
+          "f7e9e4df-2676-50fc-978c-40d9a3637ef5"
+        ],
+        "ui": {
+          "x": 80,
+          "y": 1860,
+          "zIndex": 9,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#8c8c8c"
+        }
+      },
+      "23dc581e-3c88-5a32-b083-105ab1e54d75": {
+        "id": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "vw_kpi_summary",
+        "comment": "MATERIALIZED VIEW (key icon = grain). Active listings, mean price, commercial-host ratio and full-time rental share (availability_365 > 180) per city and room type.",
+        "columnIds": [
+          "1d4366cd-109c-54d0-87c9-0992e6cb76c3",
+          "e5872074-367a-581b-848b-b33ef266a9b7",
+          "1198948b-0627-5365-b800-39c042261500",
+          "7e12535c-639d-5296-8128-c8c0771f421e",
+          "2daacf3a-8809-5dd0-b341-0bee6282d9d6",
+          "33b28b06-0f94-5cfd-9d19-7b14b0344d3b",
+          "3180f34a-ddf0-5573-806b-5084273f6e12",
+          "041267b6-8832-5c5a-adc4-4d99613a691f",
+          "cd742836-60b5-5dd5-8ca4-5c38c212e4fd"
+        ],
+        "seqColumnIds": [
+          "1d4366cd-109c-54d0-87c9-0992e6cb76c3",
+          "e5872074-367a-581b-848b-b33ef266a9b7",
+          "1198948b-0627-5365-b800-39c042261500",
+          "7e12535c-639d-5296-8128-c8c0771f421e",
+          "2daacf3a-8809-5dd0-b341-0bee6282d9d6",
+          "33b28b06-0f94-5cfd-9d19-7b14b0344d3b",
+          "3180f34a-ddf0-5573-806b-5084273f6e12",
+          "041267b6-8832-5c5a-adc4-4d99613a691f",
+          "cd742836-60b5-5dd5-8ca4-5c38c212e4fd"
+        ],
+        "ui": {
+          "x": 760,
+          "y": 1340,
+          "zIndex": 10,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#8c8c8c"
+        }
+      },
+      "90258a1a-6ea0-54b7-9d8b-2b6c142641d9": {
+        "id": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "vw_listing_metrics",
+        "comment": "MATERIALIZED VIEW (key icon = grain). One row per listing with estimated occupancy, booked nights, RevPAL (local currency), per-city price cluster and compliance flag; NULL metrics when not computed.",
+        "columnIds": [
+          "5ecdf405-1094-5009-8532-5bf7ee8ce16f",
+          "9ce11476-665e-5092-8af7-7516e42a7cb2",
+          "c2f6f236-add4-58f3-a13e-0c22bb380c30",
+          "5869d46c-f773-5fa1-b139-fdbea4f5aeea",
+          "e3a7ca01-4045-5f48-b1a4-49ad4983b76f",
+          "f7a3c27d-42f5-5c4a-b0c6-7d67ed805b90",
+          "9a489c27-a596-53a8-b5e7-6b527e25c75e",
+          "b18db190-20cf-5c77-a930-ad6a0967f231",
+          "ea1e7975-e0dc-53b2-b16f-2fdc6c909ac4",
+          "4384e8ab-ad5a-5369-b9df-bd9d7c1658a3",
+          "d839e941-ff19-5670-aa94-f63ee93198e5",
+          "90deedd4-6a5a-5aff-860a-0511b20ae542",
+          "1b7d2dbf-56d1-575f-917f-a6883269a745",
+          "fbc0264c-b680-5ff2-950f-7cc85b2b01c8"
+        ],
+        "seqColumnIds": [
+          "5ecdf405-1094-5009-8532-5bf7ee8ce16f",
+          "9ce11476-665e-5092-8af7-7516e42a7cb2",
+          "c2f6f236-add4-58f3-a13e-0c22bb380c30",
+          "5869d46c-f773-5fa1-b139-fdbea4f5aeea",
+          "e3a7ca01-4045-5f48-b1a4-49ad4983b76f",
+          "f7a3c27d-42f5-5c4a-b0c6-7d67ed805b90",
+          "9a489c27-a596-53a8-b5e7-6b527e25c75e",
+          "b18db190-20cf-5c77-a930-ad6a0967f231",
+          "ea1e7975-e0dc-53b2-b16f-2fdc6c909ac4",
+          "4384e8ab-ad5a-5369-b9df-bd9d7c1658a3",
+          "d839e941-ff19-5670-aa94-f63ee93198e5",
+          "90deedd4-6a5a-5aff-860a-0511b20ae542",
+          "1b7d2dbf-56d1-575f-917f-a6883269a745",
+          "fbc0264c-b680-5ff2-950f-7cc85b2b01c8"
+        ],
+        "ui": {
+          "x": 1440,
+          "y": 1860,
+          "zIndex": 11,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#8c8c8c"
+        }
+      },
+      "aeb1a595-fc7d-5d9d-a4cb-a17043a56976": {
+        "id": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "vw_listings",
+        "comment": "MATERIALIZED VIEW (key icon = grain). One row per listing with host category, neighbourhood area, coordinates as numbers and is_active (price IS NOT NULL); Power BI computes medians from it.",
+        "columnIds": [
+          "b1189e34-d32d-56d0-b71b-c38dcd860529",
+          "589a16da-91a5-5f62-a529-607b76fd9497",
+          "2577e766-8047-534c-a398-5e5cc7b5f740",
+          "5d1a670a-2a3c-5eac-a4e5-3511dc4fbe00",
+          "5353ab14-b39c-5875-a6a7-d1fcada0c1e7",
+          "dd7b546e-9650-5fc2-a9b4-1b2de2af1129",
+          "446dc9cc-2a1f-5164-9d87-49aafd1f58b4",
+          "085bb475-b1d4-55ed-8923-8c6c07a0d4b9",
+          "28721daa-f8ce-5f7b-87cc-eeff6d010bda",
+          "a0c9f6c8-68ee-5210-a0fc-c840a69c0e8c",
+          "5ff0637c-2a8d-5516-88ff-6c99ea4fdf56",
+          "026895cd-2f0c-5808-9773-f7e1bff2c390",
+          "9a4db3d3-0df7-5a90-b9bb-d3316af66ac9",
+          "ad87e325-56ef-5bfd-bc03-9b1de28c9f55",
+          "e6653524-0a28-5775-8053-c167e3c28149",
+          "75a9911b-3abc-5d9d-a58e-232e1c06812a",
+          "a1cc0c09-c4bf-5dd1-b6f0-d9282a25cf54"
+        ],
+        "seqColumnIds": [
+          "b1189e34-d32d-56d0-b71b-c38dcd860529",
+          "589a16da-91a5-5f62-a529-607b76fd9497",
+          "2577e766-8047-534c-a398-5e5cc7b5f740",
+          "5d1a670a-2a3c-5eac-a4e5-3511dc4fbe00",
+          "5353ab14-b39c-5875-a6a7-d1fcada0c1e7",
+          "dd7b546e-9650-5fc2-a9b4-1b2de2af1129",
+          "446dc9cc-2a1f-5164-9d87-49aafd1f58b4",
+          "085bb475-b1d4-55ed-8923-8c6c07a0d4b9",
+          "28721daa-f8ce-5f7b-87cc-eeff6d010bda",
+          "a0c9f6c8-68ee-5210-a0fc-c840a69c0e8c",
+          "5ff0637c-2a8d-5516-88ff-6c99ea4fdf56",
+          "026895cd-2f0c-5808-9773-f7e1bff2c390",
+          "9a4db3d3-0df7-5a90-b9bb-d3316af66ac9",
+          "ad87e325-56ef-5bfd-bc03-9b1de28c9f55",
+          "e6653524-0a28-5775-8053-c167e3c28149",
+          "75a9911b-3abc-5d9d-a58e-232e1c06812a",
+          "a1cc0c09-c4bf-5dd1-b6f0-d9282a25cf54"
+        ],
+        "ui": {
+          "x": 80,
+          "y": 1340,
+          "zIndex": 12,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#8c8c8c"
+        }
+      },
+      "20276be1-3b4e-500a-8832-3b64669b2b7a": {
+        "id": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "vw_metrics_summary",
+        "comment": "MATERIALIZED VIEW (key icon = grain). Active listings per neighbourhood and room type with mean occupancy and RevPAL (over listings with a value), total estimated monthly revenue (local currency) and compliance counts.",
+        "columnIds": [
+          "5e635a7d-db2f-5a28-b00a-f2a43a6cf290",
+          "b89fe92a-fc4a-5ba0-a2a8-bcf77b0b78cf",
+          "8399a563-8a2a-5a9e-9b7b-36b2f127de94",
+          "11a81ff9-ead9-54a0-99a3-86006f860324",
+          "6e4c7022-9f04-5f5f-ac13-98790b036511",
+          "e861ff0f-c63a-5a0d-85e1-cffa84220f63",
+          "7940c4cd-6d0a-5a03-baad-dd994ba86a2e",
+          "f915004f-f290-5e61-a2cf-9d9c8fdd028d",
+          "e5bc7a4c-09b3-55df-a968-6e62cb364293",
+          "c3cb0d80-cb60-5805-b01b-b0e912949b9e",
+          "fd1a3432-ad1a-5197-948e-d11e0dfeb00a",
+          "d9771700-b04f-562a-a895-4675b683a61a"
+        ],
+        "seqColumnIds": [
+          "5e635a7d-db2f-5a28-b00a-f2a43a6cf290",
+          "b89fe92a-fc4a-5ba0-a2a8-bcf77b0b78cf",
+          "8399a563-8a2a-5a9e-9b7b-36b2f127de94",
+          "11a81ff9-ead9-54a0-99a3-86006f860324",
+          "6e4c7022-9f04-5f5f-ac13-98790b036511",
+          "e861ff0f-c63a-5a0d-85e1-cffa84220f63",
+          "7940c4cd-6d0a-5a03-baad-dd994ba86a2e",
+          "f915004f-f290-5e61-a2cf-9d9c8fdd028d",
+          "e5bc7a4c-09b3-55df-a968-6e62cb364293",
+          "c3cb0d80-cb60-5805-b01b-b0e912949b9e",
+          "fd1a3432-ad1a-5197-948e-d11e0dfeb00a",
+          "d9771700-b04f-562a-a895-4675b683a61a"
+        ],
+        "ui": {
+          "x": 80,
+          "y": 2320,
+          "zIndex": 13,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#8c8c8c"
+        }
+      },
+      "f021e4cb-ec99-5006-8ed2-56742127c8c1": {
+        "id": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "vw_neighbourhood_density",
+        "comment": "MATERIALIZED VIEW (key icon = grain). Every neighbourhood with active listings (0 if none), mean price, land area in m2 and km2, listings per km2 and the boundary as GeoJSON text.",
+        "columnIds": [
+          "0863b29f-75bf-5f4c-8bef-28b3f13041dd",
+          "8d421060-3c28-58a0-b71c-88cf76ef362f",
+          "4a2f1627-9253-529f-bb0b-602912334291",
+          "16190b9c-94cd-5937-881d-29389781a47e",
+          "6c560849-67a8-511b-83df-996f890bd490",
+          "f8b49187-6f92-512e-bf8d-08ba4b17afcb",
+          "0e3bc980-7c5b-5144-b38b-21a5d9428769",
+          "f3989874-2cf5-5af7-af34-52a19706a30c",
+          "f9ea085a-1597-5650-958b-dc16d4911971"
+        ],
+        "seqColumnIds": [
+          "0863b29f-75bf-5f4c-8bef-28b3f13041dd",
+          "8d421060-3c28-58a0-b71c-88cf76ef362f",
+          "4a2f1627-9253-529f-bb0b-602912334291",
+          "16190b9c-94cd-5937-881d-29389781a47e",
+          "6c560849-67a8-511b-83df-996f890bd490",
+          "f8b49187-6f92-512e-bf8d-08ba4b17afcb",
+          "0e3bc980-7c5b-5144-b38b-21a5d9428769",
+          "f3989874-2cf5-5af7-af34-52a19706a30c",
+          "f9ea085a-1597-5650-958b-dc16d4911971"
+        ],
+        "ui": {
+          "x": 1440,
+          "y": 1340,
+          "zIndex": 14,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#8c8c8c"
+        }
+      },
+      "d051be43-1e1f-510e-806b-a4afa51161d8": {
+        "id": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "vw_price_calendar",
+        "comment": "MATERIALIZED VIEW (key icon = grain). Monthly listing count, priced and available days, mean price, availability rate and price_sum (for weighted averages) per neighbourhood and room type.",
+        "columnIds": [
+          "57896b06-df09-5c34-aff3-9a4676b8ee18",
+          "004a6a13-a7cc-5a47-8a2c-0ca741720c30",
+          "4ce07036-db2e-53fa-9df2-9a9770ababf7",
+          "e1b08e86-2df9-5af4-8ea1-6cb787da41d3",
+          "961a987e-655f-5d3e-82ef-fd8e8c1c07e6",
+          "5fcb4aff-d221-5f98-819f-da86e63a8104",
+          "965af9a3-19b4-5486-b9f8-64810fa3a5bf",
+          "74337b01-4f63-5be0-95c1-8f0027f769b1",
+          "0e4fe93e-74ce-5e18-bd27-409493ad5b5e",
+          "efefb588-a865-5afe-9e33-2b517ed0e38e",
+          "4a1eb171-1d8e-5aae-b169-ad48b2db53dc",
+          "5c313aad-8688-5e6c-a826-c7e9cbda8ae3",
+          "28619d00-a244-5258-8517-7f138e6025d1"
+        ],
+        "seqColumnIds": [
+          "57896b06-df09-5c34-aff3-9a4676b8ee18",
+          "004a6a13-a7cc-5a47-8a2c-0ca741720c30",
+          "4ce07036-db2e-53fa-9df2-9a9770ababf7",
+          "e1b08e86-2df9-5af4-8ea1-6cb787da41d3",
+          "961a987e-655f-5d3e-82ef-fd8e8c1c07e6",
+          "5fcb4aff-d221-5f98-819f-da86e63a8104",
+          "965af9a3-19b4-5486-b9f8-64810fa3a5bf",
+          "74337b01-4f63-5be0-95c1-8f0027f769b1",
+          "0e4fe93e-74ce-5e18-bd27-409493ad5b5e",
+          "efefb588-a865-5afe-9e33-2b517ed0e38e",
+          "4a1eb171-1d8e-5aae-b169-ad48b2db53dc",
+          "5c313aad-8688-5e6c-a826-c7e9cbda8ae3",
+          "28619d00-a244-5258-8517-7f138e6025d1"
+        ],
+        "ui": {
+          "x": 760,
+          "y": 1860,
+          "zIndex": 15,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#8c8c8c"
+        }
+      },
+      "65cea627-187e-5692-99e0-2e69fef9b2c9": {
+        "id": "65cea627-187e-5692-99e0-2e69fef9b2c9",
+        "name": "vw_seasonality",
+        "comment": "MATERIALIZED VIEW (key icon = grain). Monthly price index per city and room type from fact_calendar_365: priced-days-weighted month price, year price and seasonal_index = month / year (weighted mean 1).",
+        "columnIds": [
+          "c11fa20f-4625-526c-949d-258149147d72",
+          "b9cd42e8-155f-5e3b-b63a-8303fcb8946f",
+          "d39eb886-af7a-501d-9780-3fce116b43a2",
+          "e2b50d21-2308-5757-aa29-53392968aa47",
+          "d702728f-47ef-5c7b-84ac-37e051f48bec",
+          "23e5d644-99f7-5b3a-b0f1-b1739e5ef005",
+          "d104594a-cbf9-509a-a9b3-4bb8684ecadd",
+          "689ffba0-9522-5de9-a9a8-08d011a8b3c8"
+        ],
+        "seqColumnIds": [
+          "c11fa20f-4625-526c-949d-258149147d72",
+          "b9cd42e8-155f-5e3b-b63a-8303fcb8946f",
+          "d39eb886-af7a-501d-9780-3fce116b43a2",
+          "e2b50d21-2308-5757-aa29-53392968aa47",
+          "d702728f-47ef-5c7b-84ac-37e051f48bec",
+          "23e5d644-99f7-5b3a-b0f1-b1739e5ef005",
+          "d104594a-cbf9-509a-a9b3-4bb8684ecadd",
+          "689ffba0-9522-5de9-a9a8-08d011a8b3c8"
+        ],
+        "ui": {
+          "x": 1440,
+          "y": 2320,
+          "zIndex": 16,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": "#8c8c8c"
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "c28981a2-93d0-52b6-b7e2-ba9dd9f67969": {
+        "id": "c28981a2-93d0-52b6-b7e2-ba9dd9f67969",
+        "tableId": "4fedc671-37e2-597c-8688-e940051722ce",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "c92a609d-3d10-57c8-8050-2b8ad8818a96": {
+        "id": "c92a609d-3d10-57c8-8050-2b8ad8818a96",
+        "tableId": "4fedc671-37e2-597c-8688-e940051722ce",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "b2e6fb4a-8930-567e-b190-c8aa3e055778": {
+        "id": "b2e6fb4a-8930-567e-b190-c8aa3e055778",
+        "tableId": "4fedc671-37e2-597c-8688-e940051722ce",
+        "name": "snapshot_date",
+        "comment": "",
+        "dataType": "date",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "90df698f-4de6-5212-a561-26e0ca543841": {
+        "id": "90df698f-4de6-5212-a561-26e0ca543841",
+        "tableId": "e6f30c40-0988-5657-8db9-e77ce5d28b2a",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "12d2d9fc-36ac-56ec-9b52-f2d9663dd1ac": {
+        "id": "12d2d9fc-36ac-56ec-9b52-f2d9663dd1ac",
+        "tableId": "e6f30c40-0988-5657-8db9-e77ce5d28b2a",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "ac550299-05bb-5467-b613-6ad0b8ee2263": {
+        "id": "ac550299-05bb-5467-b613-6ad0b8ee2263",
+        "tableId": "e6f30c40-0988-5657-8db9-e77ce5d28b2a",
+        "name": "host_id",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "01fd50ce-ce0a-5477-b55f-5398cf51d608": {
+        "id": "01fd50ce-ce0a-5477-b55f-5398cf51d608",
+        "tableId": "e6f30c40-0988-5657-8db9-e77ce5d28b2a",
+        "name": "host_listings_count",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "9b8f1f48-584d-54e6-b82c-3db655ee4b45": {
+        "id": "9b8f1f48-584d-54e6-b82c-3db655ee4b45",
+        "tableId": "e6f30c40-0988-5657-8db9-e77ce5d28b2a",
+        "name": "host_category",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "2ad5f374-04b3-519d-9ede-2641bef82286": {
+        "id": "2ad5f374-04b3-519d-9ede-2641bef82286",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "ef0a5d29-060c-5d26-8307-696acdbec225": {
+        "id": "ef0a5d29-060c-5d26-8307-696acdbec225",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "bdc19f8e-1cc2-5778-a159-a652e6c085ca": {
+        "id": "bdc19f8e-1cc2-5778-a159-a652e6c085ca",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "listing_id",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f92bc449-963a-5629-af52-46da304910f9": {
+        "id": "f92bc449-963a-5629-af52-46da304910f9",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "host_id",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 2,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "10760e5b-c48a-50f0-aa3a-9c7bbd610ab1": {
+        "id": "10760e5b-c48a-50f0-aa3a-9c7bbd610ab1",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "neighbourhood",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 2,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "db12c6e9-41e4-543c-881a-99aebb2f06a4": {
+        "id": "db12c6e9-41e4-543c-881a-99aebb2f06a4",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "name",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "ad6f568e-966e-5b19-ad12-a3a5f1f676b2": {
+        "id": "ad6f568e-966e-5b19-ad12-a3a5f1f676b2",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "room_type",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "4e71a069-7b1e-5f3e-8ede-7ce9774fbf3b": {
+        "id": "4e71a069-7b1e-5f3e-8ede-7ce9774fbf3b",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "minimum_nights",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "27164e94-f3d9-59ec-850e-1695284fe581": {
+        "id": "27164e94-f3d9-59ec-850e-1695284fe581",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "license_status",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "50e99f5a-471e-503b-bef7-4a297eab6a82": {
+        "id": "50e99f5a-471e-503b-bef7-4a297eab6a82",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "geom",
+        "comment": "",
+        "dataType": "geometry(Point,4326)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5e447073-375a-5355-a3f2-0bcff7d5812d": {
+        "id": "5e447073-375a-5355-a3f2-0bcff7d5812d",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "price",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "58171722-3b49-5c06-add1-ef56f375fe3b": {
+        "id": "58171722-3b49-5c06-add1-ef56f375fe3b",
+        "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+        "name": "availability_365",
+        "comment": "Days available in the next 365 days (0-365) from the listings file; NULL if missing or invalid.",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "458780f1-78f2-5967-8585-a48c6d332ea6": {
+        "id": "458780f1-78f2-5967-8585-a48c6d332ea6",
+        "tableId": "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "1c09b7a0-dc09-5ade-a8da-b9e5c813eb16": {
+        "id": "1c09b7a0-dc09-5ade-a8da-b9e5c813eb16",
+        "tableId": "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "0d789fff-e72f-5007-89f2-e57b29ee1199": {
+        "id": "0d789fff-e72f-5007-89f2-e57b29ee1199",
+        "tableId": "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+        "name": "neighbourhood",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "218e9354-a88b-5393-8f0f-1fd08fe3133a": {
+        "id": "218e9354-a88b-5393-8f0f-1fd08fe3133a",
+        "tableId": "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+        "name": "geom",
+        "comment": "",
+        "dataType": "geometry(MultiPolygon,4326)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "bf2b4dec-9391-59fb-bddb-dc929e1606bd": {
+        "id": "bf2b4dec-9391-59fb-bddb-dc929e1606bd",
+        "tableId": "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+        "name": "area_m2",
+        "comment": "Land area of the neighbourhood in square metres (task B3); NULL when no land is left or before B3 has run.",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "fd094a0b-6f3a-53b1-adde-cc28c9a78c7e": {
+        "id": "fd094a0b-6f3a-53b1-adde-cc28c9a78c7e",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f2fa9836-48bb-592f-b761-46c3c1e2e402": {
+        "id": "f2fa9836-48bb-592f-b761-46c3c1e2e402",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "386e91ed-91bf-5a11-86ed-310e1ffdad96": {
+        "id": "386e91ed-91bf-5a11-86ed-310e1ffdad96",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "neighbourhood",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "1bd2d533-758a-5e40-a977-801c414dcd09": {
+        "id": "1bd2d533-758a-5e40-a977-801c414dcd09",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "room_type",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "c959f5dd-56cf-5535-b655-194d078354f4": {
+        "id": "c959f5dd-56cf-5535-b655-194d078354f4",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "month",
+        "comment": "First day of the month.",
+        "dataType": "date",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "0f76d76e-4bba-51c1-8339-c58e47bd4ba3": {
+        "id": "0f76d76e-4bba-51c1-8339-c58e47bd4ba3",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "listing_count",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "817d0c9e-d28d-5b11-9e3c-0637f6180d5d": {
+        "id": "817d0c9e-d28d-5b11-9e3c-0637f6180d5d",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "priced_days",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5448f078-d413-5d86-a818-86270b800822": {
+        "id": "5448f078-d413-5d86-a818-86270b800822",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "available_days",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "6915ec9d-ae00-5ad9-a357-00c65ab8dbbd": {
+        "id": "6915ec9d-ae00-5ad9-a357-00c65ab8dbbd",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "avg_price",
+        "comment": "Average price over priced days only; NULL when the month has no priced days.",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "09149068-d9b5-5045-abf8-498c0eac8fd4": {
+        "id": "09149068-d9b5-5045-abf8-498c0eac8fd4",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "median_price",
+        "comment": "Median price over priced days only; NULL when the month has no priced days.",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "10b3ea4c-cd0a-5f5a-bbdf-02efecac1e81": {
+        "id": "10b3ea4c-cd0a-5f5a-bbdf-02efecac1e81",
+        "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+        "name": "availability_rate",
+        "comment": "available_days divided by the number of calendar days, between 0 and 1.",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "177be077-dffe-5b38-9554-b64359b12273": {
+        "id": "177be077-dffe-5b38-9554-b64359b12273",
+        "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "48505bac-483d-5a39-8294-e80f01b189ad": {
+        "id": "48505bac-483d-5a39-8294-e80f01b189ad",
+        "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "7fb55682-88ab-5b21-ac43-3e6c89d6f9b9": {
+        "id": "7fb55682-88ab-5b21-ac43-3e6c89d6f9b9",
+        "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "listing_id",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 10,
+        "ui": {
+          "keys": 3,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "b76a3a2c-8a2b-5df0-b613-16a4654158a8": {
+        "id": "b76a3a2c-8a2b-5df0-b613-16a4654158a8",
+        "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "est_occupancy",
+        "comment": "Estimated occupancy, San Francisco model: reviews_per_month / 0.50 * 3 nights / 30 days, capped at 1. NULL when reviews_per_month is missing.",
+        "dataType": "numeric(5,4)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5d5ca48d-5818-500e-9d29-13f188c39a66": {
+        "id": "5d5ca48d-5818-500e-9d29-13f188c39a66",
+        "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "est_booked_nights_month",
+        "comment": "est_occupancy * 30: estimated booked nights in a 30-day month.",
+        "dataType": "numeric(6,2)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "e01514a4-0b6e-5f84-b1f4-6363f9d2e00c": {
+        "id": "e01514a4-0b6e-5f84-b1f4-6363f9d2e00c",
+        "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "revpal",
+        "comment": "Estimated gross revenue per listing for a 30-day month: est_occupancy * 30 * price, in the city's local currency (not converted).",
+        "dataType": "numeric(12,2)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "6a70ac2e-73cf-511d-ab21-3a42a6ef5835": {
+        "id": "6a70ac2e-73cf-511d-ab21-3a42a6ef5835",
+        "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "price_cluster",
+        "comment": "K-Means price tier within the city (0 = cheapest); not comparable across cities. NULL for cities with fewer than 50 priced listings.",
+        "dataType": "smallint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "3d12cd79-cd79-5d2b-acdd-27e7787f98c9": {
+        "id": "3d12cd79-cd79-5d2b-acdd-27e7787f98c9",
+        "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "compliance_flag",
+        "comment": "TRUE = unlicensed entire home available more than 90 days a year; FALSE = license known and not flagged; NULL = license unknown or the answer depends on a missing value.",
+        "dataType": "boolean",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "3011eca5-26b4-5d9b-933f-c2f8a250078e": {
+        "id": "3011eca5-26b4-5d9b-933f-c2f8a250078e",
+        "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+        "name": "computed_at",
+        "comment": "UTC time of the run_models.py run that produced the row.",
+        "dataType": "timestamp with time zone",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "2a1b3bcc-5477-5dee-8690-b7b688dc5e9e": {
+        "id": "2a1b3bcc-5477-5dee-8690-b7b688dc5e9e",
+        "tableId": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "29400bfc-4ba8-56a3-afa0-8957935e753d": {
+        "id": "29400bfc-4ba8-56a3-afa0-8957935e753d",
+        "tableId": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "478b32b9-c6f9-5594-b17b-5e5da7efc8e7": {
+        "id": "478b32b9-c6f9-5594-b17b-5e5da7efc8e7",
+        "tableId": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "price_cluster",
+        "comment": "",
+        "dataType": "smallint",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "bcb91e3f-afea-5a7a-956c-a15295b4037d": {
+        "id": "bcb91e3f-afea-5a7a-956c-a15295b4037d",
+        "tableId": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "listing_count",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "226de65c-eddb-5f64-9df7-57a27ce2ef77": {
+        "id": "226de65c-eddb-5f64-9df7-57a27ce2ef77",
+        "tableId": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "min_price",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "3e6f6406-a1ee-5c96-8295-72a000b9c68b": {
+        "id": "3e6f6406-a1ee-5c96-8295-72a000b9c68b",
+        "tableId": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "max_price",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "6c0ec00a-649e-5019-a247-ed43ed83ed1d": {
+        "id": "6c0ec00a-649e-5019-a247-ed43ed83ed1d",
+        "tableId": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "avg_price",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "8eba184c-0998-5057-b327-7f228ede85ff": {
+        "id": "8eba184c-0998-5057-b327-7f228ede85ff",
+        "tableId": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "avg_occupancy",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "ea389637-223a-56a0-8c1e-117cef39e804": {
+        "id": "ea389637-223a-56a0-8c1e-117cef39e804",
+        "tableId": "4a5b2a54-4f2c-55bc-b634-ee01dd5ab8e8",
+        "name": "avg_revpal",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "b990b223-31b5-5ec2-962a-0da592bc0084": {
+        "id": "b990b223-31b5-5ec2-962a-0da592bc0084",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "e10e132b-585b-5e21-bc25-7c5c84376423": {
+        "id": "e10e132b-585b-5e21-bc25-7c5c84376423",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "81ba9c48-310e-5d8f-8a5d-dc99c4b58a7f": {
+        "id": "81ba9c48-310e-5d8f-8a5d-dc99c4b58a7f",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "neighbourhood",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "3c39b5e8-208c-5bc0-8465-1fb50a580a9e": {
+        "id": "3c39b5e8-208c-5bc0-8465-1fb50a580a9e",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "active_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "fe6caa6c-9624-5fb6-9a8e-713d71d019e9": {
+        "id": "fe6caa6c-9624-5fb6-9a8e-713d71d019e9",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "commercial_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "75566d15-0203-5c73-8bc7-1bcf6bb19fa1": {
+        "id": "75566d15-0203-5c73-8bc7-1bcf6bb19fa1",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "individual_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "107b64a4-6e83-5c3e-98ff-cf85ab6b770a": {
+        "id": "107b64a4-6e83-5c3e-98ff-cf85ab6b770a",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "unknown_host_category_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "c46a6718-04d5-545f-853b-9e64a87bce55": {
+        "id": "c46a6718-04d5-545f-853b-9e64a87bce55",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "commercial_host_ratio",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f2eb0c8a-fae5-59b5-84c6-1977884107d5": {
+        "id": "f2eb0c8a-fae5-59b5-84c6-1977884107d5",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "licensed_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "c980b9ff-35ce-5138-9647-31accf12f1f8": {
+        "id": "c980b9ff-35ce-5138-9647-31accf12f1f8",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "unlicensed_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "ec6b1faa-a575-57af-8fb8-a4dffca43dcf": {
+        "id": "ec6b1faa-a575-57af-8fb8-a4dffca43dcf",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "exempt_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "6392c90e-83c0-5daa-a0a3-7cd039a606a0": {
+        "id": "6392c90e-83c0-5daa-a0a3-7cd039a606a0",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "unknown_license_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "b45d2510-e37d-538d-b5a8-f74f38b95776": {
+        "id": "b45d2510-e37d-538d-b5a8-f74f38b95776",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "full_time_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f60afea6-adcf-5569-957d-f938ad5630ed": {
+        "id": "f60afea6-adcf-5569-957d-f938ad5630ed",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "full_time_rental_share",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f7e9e4df-2676-50fc-978c-40d9a3637ef5": {
+        "id": "f7e9e4df-2676-50fc-978c-40d9a3637ef5",
+        "tableId": "2bc62777-1d34-5eb9-a7b6-d637b613cbdb",
+        "name": "unlicensed_entire_home_over_90",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "1d4366cd-109c-54d0-87c9-0992e6cb76c3": {
+        "id": "1d4366cd-109c-54d0-87c9-0992e6cb76c3",
+        "tableId": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "e5872074-367a-581b-848b-b33ef266a9b7": {
+        "id": "e5872074-367a-581b-848b-b33ef266a9b7",
+        "tableId": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "1198948b-0627-5365-b800-39c042261500": {
+        "id": "1198948b-0627-5365-b800-39c042261500",
+        "tableId": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "room_type",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "7e12535c-639d-5296-8128-c8c0771f421e": {
+        "id": "7e12535c-639d-5296-8128-c8c0771f421e",
+        "tableId": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "active_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "2daacf3a-8809-5dd0-b341-0bee6282d9d6": {
+        "id": "2daacf3a-8809-5dd0-b341-0bee6282d9d6",
+        "tableId": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "avg_price",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "33b28b06-0f94-5cfd-9d19-7b14b0344d3b": {
+        "id": "33b28b06-0f94-5cfd-9d19-7b14b0344d3b",
+        "tableId": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "commercial_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "3180f34a-ddf0-5573-806b-5084273f6e12": {
+        "id": "3180f34a-ddf0-5573-806b-5084273f6e12",
+        "tableId": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "commercial_host_ratio",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "041267b6-8832-5c5a-adc4-4d99613a691f": {
+        "id": "041267b6-8832-5c5a-adc4-4d99613a691f",
+        "tableId": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "full_time_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "cd742836-60b5-5dd5-8ca4-5c38c212e4fd": {
+        "id": "cd742836-60b5-5dd5-8ca4-5c38c212e4fd",
+        "tableId": "23dc581e-3c88-5a32-b083-105ab1e54d75",
+        "name": "full_time_rental_share",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5ecdf405-1094-5009-8532-5bf7ee8ce16f": {
+        "id": "5ecdf405-1094-5009-8532-5bf7ee8ce16f",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "9ce11476-665e-5092-8af7-7516e42a7cb2": {
+        "id": "9ce11476-665e-5092-8af7-7516e42a7cb2",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "c2f6f236-add4-58f3-a13e-0c22bb380c30": {
+        "id": "c2f6f236-add4-58f3-a13e-0c22bb380c30",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "listing_id",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5869d46c-f773-5fa1-b139-fdbea4f5aeea": {
+        "id": "5869d46c-f773-5fa1-b139-fdbea4f5aeea",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "neighbourhood",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "e3a7ca01-4045-5f48-b1a4-49ad4983b76f": {
+        "id": "e3a7ca01-4045-5f48-b1a4-49ad4983b76f",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "room_type",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f7a3c27d-42f5-5c4a-b0c6-7d67ed805b90": {
+        "id": "f7a3c27d-42f5-5c4a-b0c6-7d67ed805b90",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "host_category",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "9a489c27-a596-53a8-b5e7-6b527e25c75e": {
+        "id": "9a489c27-a596-53a8-b5e7-6b527e25c75e",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "license_status",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "b18db190-20cf-5c77-a930-ad6a0967f231": {
+        "id": "b18db190-20cf-5c77-a930-ad6a0967f231",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "price",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "ea1e7975-e0dc-53b2-b16f-2fdc6c909ac4": {
+        "id": "ea1e7975-e0dc-53b2-b16f-2fdc6c909ac4",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "is_active",
+        "comment": "",
+        "dataType": "boolean",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "4384e8ab-ad5a-5369-b9df-bd9d7c1658a3": {
+        "id": "4384e8ab-ad5a-5369-b9df-bd9d7c1658a3",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "est_occupancy",
+        "comment": "",
+        "dataType": "numeric(5,4)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "d839e941-ff19-5670-aa94-f63ee93198e5": {
+        "id": "d839e941-ff19-5670-aa94-f63ee93198e5",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "est_booked_nights_month",
+        "comment": "",
+        "dataType": "numeric(6,2)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "90deedd4-6a5a-5aff-860a-0511b20ae542": {
+        "id": "90deedd4-6a5a-5aff-860a-0511b20ae542",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "revpal",
+        "comment": "",
+        "dataType": "numeric(12,2)",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "1b7d2dbf-56d1-575f-917f-a6883269a745": {
+        "id": "1b7d2dbf-56d1-575f-917f-a6883269a745",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "price_cluster",
+        "comment": "",
+        "dataType": "smallint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "fbc0264c-b680-5ff2-950f-7cc85b2b01c8": {
+        "id": "fbc0264c-b680-5ff2-950f-7cc85b2b01c8",
+        "tableId": "90258a1a-6ea0-54b7-9d8b-2b6c142641d9",
+        "name": "compliance_flag",
+        "comment": "",
+        "dataType": "boolean",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "b1189e34-d32d-56d0-b71b-c38dcd860529": {
+        "id": "b1189e34-d32d-56d0-b71b-c38dcd860529",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "589a16da-91a5-5f62-a529-607b76fd9497": {
+        "id": "589a16da-91a5-5f62-a529-607b76fd9497",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "2577e766-8047-534c-a398-5e5cc7b5f740": {
+        "id": "2577e766-8047-534c-a398-5e5cc7b5f740",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "listing_id",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5d1a670a-2a3c-5eac-a4e5-3511dc4fbe00": {
+        "id": "5d1a670a-2a3c-5eac-a4e5-3511dc4fbe00",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "host_id",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5353ab14-b39c-5875-a6a7-d1fcada0c1e7": {
+        "id": "5353ab14-b39c-5875-a6a7-d1fcada0c1e7",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "neighbourhood",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "dd7b546e-9650-5fc2-a9b4-1b2de2af1129": {
+        "id": "dd7b546e-9650-5fc2-a9b4-1b2de2af1129",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "name",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "446dc9cc-2a1f-5164-9d87-49aafd1f58b4": {
+        "id": "446dc9cc-2a1f-5164-9d87-49aafd1f58b4",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "room_type",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "085bb475-b1d4-55ed-8923-8c6c07a0d4b9": {
+        "id": "085bb475-b1d4-55ed-8923-8c6c07a0d4b9",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "minimum_nights",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "28721daa-f8ce-5f7b-87cc-eeff6d010bda": {
+        "id": "28721daa-f8ce-5f7b-87cc-eeff6d010bda",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "license_status",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "a0c9f6c8-68ee-5210-a0fc-c840a69c0e8c": {
+        "id": "a0c9f6c8-68ee-5210-a0fc-c840a69c0e8c",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "price",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5ff0637c-2a8d-5516-88ff-6c99ea4fdf56": {
+        "id": "5ff0637c-2a8d-5516-88ff-6c99ea4fdf56",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "availability_365",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "026895cd-2f0c-5808-9773-f7e1bff2c390": {
+        "id": "026895cd-2f0c-5808-9773-f7e1bff2c390",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "latitude",
+        "comment": "",
+        "dataType": "double precision",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "9a4db3d3-0df7-5a90-b9bb-d3316af66ac9": {
+        "id": "9a4db3d3-0df7-5a90-b9bb-d3316af66ac9",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "longitude",
+        "comment": "",
+        "dataType": "double precision",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "ad87e325-56ef-5bfd-bc03-9b1de28c9f55": {
+        "id": "ad87e325-56ef-5bfd-bc03-9b1de28c9f55",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "host_category",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "e6653524-0a28-5775-8053-c167e3c28149": {
+        "id": "e6653524-0a28-5775-8053-c167e3c28149",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "host_listings_count",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "75a9911b-3abc-5d9d-a58e-232e1c06812a": {
+        "id": "75a9911b-3abc-5d9d-a58e-232e1c06812a",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "area_m2",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "a1cc0c09-c4bf-5dd1-b6f0-d9282a25cf54": {
+        "id": "a1cc0c09-c4bf-5dd1-b6f0-d9282a25cf54",
+        "tableId": "aeb1a595-fc7d-5d9d-a4cb-a17043a56976",
+        "name": "is_active",
+        "comment": "",
+        "dataType": "boolean",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5e635a7d-db2f-5a28-b00a-f2a43a6cf290": {
+        "id": "5e635a7d-db2f-5a28-b00a-f2a43a6cf290",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "b89fe92a-fc4a-5ba0-a2a8-bcf77b0b78cf": {
+        "id": "b89fe92a-fc4a-5ba0-a2a8-bcf77b0b78cf",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "8399a563-8a2a-5a9e-9b7b-36b2f127de94": {
+        "id": "8399a563-8a2a-5a9e-9b7b-36b2f127de94",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "neighbourhood",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "11a81ff9-ead9-54a0-99a3-86006f860324": {
+        "id": "11a81ff9-ead9-54a0-99a3-86006f860324",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "room_type",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "6e4c7022-9f04-5f5f-ac13-98790b036511": {
+        "id": "6e4c7022-9f04-5f5f-ac13-98790b036511",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "active_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "e861ff0f-c63a-5a0d-85e1-cffa84220f63": {
+        "id": "e861ff0f-c63a-5a0d-85e1-cffa84220f63",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "listings_with_occupancy",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "7940c4cd-6d0a-5a03-baad-dd994ba86a2e": {
+        "id": "7940c4cd-6d0a-5a03-baad-dd994ba86a2e",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "avg_occupancy",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f915004f-f290-5e61-a2cf-9d9c8fdd028d": {
+        "id": "f915004f-f290-5e61-a2cf-9d9c8fdd028d",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "avg_revpal",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "e5bc7a4c-09b3-55df-a968-6e62cb364293": {
+        "id": "e5bc7a4c-09b3-55df-a968-6e62cb364293",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "total_est_monthly_revenue",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "c3cb0d80-cb60-5805-b01b-b0e912949b9e": {
+        "id": "c3cb0d80-cb60-5805-b01b-b0e912949b9e",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "compliance_true",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "fd1a3432-ad1a-5197-948e-d11e0dfeb00a": {
+        "id": "fd1a3432-ad1a-5197-948e-d11e0dfeb00a",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "compliance_false",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "d9771700-b04f-562a-a895-4675b683a61a": {
+        "id": "d9771700-b04f-562a-a895-4675b683a61a",
+        "tableId": "20276be1-3b4e-500a-8832-3b64669b2b7a",
+        "name": "compliance_unknown",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "0863b29f-75bf-5f4c-8bef-28b3f13041dd": {
+        "id": "0863b29f-75bf-5f4c-8bef-28b3f13041dd",
+        "tableId": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "8d421060-3c28-58a0-b71c-88cf76ef362f": {
+        "id": "8d421060-3c28-58a0-b71c-88cf76ef362f",
+        "tableId": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "4a2f1627-9253-529f-bb0b-602912334291": {
+        "id": "4a2f1627-9253-529f-bb0b-602912334291",
+        "tableId": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "neighbourhood",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "16190b9c-94cd-5937-881d-29389781a47e": {
+        "id": "16190b9c-94cd-5937-881d-29389781a47e",
+        "tableId": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "active_listings",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "6c560849-67a8-511b-83df-996f890bd490": {
+        "id": "6c560849-67a8-511b-83df-996f890bd490",
+        "tableId": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "avg_price",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f8b49187-6f92-512e-bf8d-08ba4b17afcb": {
+        "id": "f8b49187-6f92-512e-bf8d-08ba4b17afcb",
+        "tableId": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "area_m2",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "0e3bc980-7c5b-5144-b38b-21a5d9428769": {
+        "id": "0e3bc980-7c5b-5144-b38b-21a5d9428769",
+        "tableId": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "area_km2",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f3989874-2cf5-5af7-af34-52a19706a30c": {
+        "id": "f3989874-2cf5-5af7-af34-52a19706a30c",
+        "tableId": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "density_per_km2",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "f9ea085a-1597-5650-958b-dc16d4911971": {
+        "id": "f9ea085a-1597-5650-958b-dc16d4911971",
+        "tableId": "f021e4cb-ec99-5006-8ed2-56742127c8c1",
+        "name": "geojson",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "57896b06-df09-5c34-aff3-9a4676b8ee18": {
+        "id": "57896b06-df09-5c34-aff3-9a4676b8ee18",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "004a6a13-a7cc-5a47-8a2c-0ca741720c30": {
+        "id": "004a6a13-a7cc-5a47-8a2c-0ca741720c30",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "4ce07036-db2e-53fa-9df2-9a9770ababf7": {
+        "id": "4ce07036-db2e-53fa-9df2-9a9770ababf7",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "neighbourhood",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "e1b08e86-2df9-5af4-8ea1-6cb787da41d3": {
+        "id": "e1b08e86-2df9-5af4-8ea1-6cb787da41d3",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "room_type",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "961a987e-655f-5d3e-82ef-fd8e8c1c07e6": {
+        "id": "961a987e-655f-5d3e-82ef-fd8e8c1c07e6",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "month",
+        "comment": "",
+        "dataType": "date",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5fcb4aff-d221-5f98-819f-da86e63a8104": {
+        "id": "5fcb4aff-d221-5f98-819f-da86e63a8104",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "year",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "965af9a3-19b4-5486-b9f8-64810fa3a5bf": {
+        "id": "965af9a3-19b4-5486-b9f8-64810fa3a5bf",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "month_number",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "74337b01-4f63-5be0-95c1-8f0027f769b1": {
+        "id": "74337b01-4f63-5be0-95c1-8f0027f769b1",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "listing_count",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "0e4fe93e-74ce-5e18-bd27-409493ad5b5e": {
+        "id": "0e4fe93e-74ce-5e18-bd27-409493ad5b5e",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "priced_days",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "efefb588-a865-5afe-9e33-2b517ed0e38e": {
+        "id": "efefb588-a865-5afe-9e33-2b517ed0e38e",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "available_days",
+        "comment": "",
+        "dataType": "integer",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "4a1eb171-1d8e-5aae-b169-ad48b2db53dc": {
+        "id": "4a1eb171-1d8e-5aae-b169-ad48b2db53dc",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "avg_price",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "5c313aad-8688-5e6c-a826-c7e9cbda8ae3": {
+        "id": "5c313aad-8688-5e6c-a826-c7e9cbda8ae3",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "availability_rate",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "28619d00-a244-5258-8517-7f138e6025d1": {
+        "id": "28619d00-a244-5258-8517-7f138e6025d1",
+        "tableId": "d051be43-1e1f-510e-806b-a4afa51161d8",
+        "name": "price_sum",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "c11fa20f-4625-526c-949d-258149147d72": {
+        "id": "c11fa20f-4625-526c-949d-258149147d72",
+        "tableId": "65cea627-187e-5692-99e0-2e69fef9b2c9",
+        "name": "country",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "b9cd42e8-155f-5e3b-b63a-8303fcb8946f": {
+        "id": "b9cd42e8-155f-5e3b-b63a-8303fcb8946f",
+        "tableId": "65cea627-187e-5692-99e0-2e69fef9b2c9",
+        "name": "city",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "d39eb886-af7a-501d-9780-3fce116b43a2": {
+        "id": "d39eb886-af7a-501d-9780-3fce116b43a2",
+        "tableId": "65cea627-187e-5692-99e0-2e69fef9b2c9",
+        "name": "room_type",
+        "comment": "",
+        "dataType": "text",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "e2b50d21-2308-5757-aa29-53392968aa47": {
+        "id": "e2b50d21-2308-5757-aa29-53392968aa47",
+        "tableId": "65cea627-187e-5692-99e0-2e69fef9b2c9",
+        "name": "month",
+        "comment": "",
+        "dataType": "date",
+        "default": "",
+        "options": 2,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "d702728f-47ef-5c7b-84ac-37e051f48bec": {
+        "id": "d702728f-47ef-5c7b-84ac-37e051f48bec",
+        "tableId": "65cea627-187e-5692-99e0-2e69fef9b2c9",
+        "name": "priced_days",
+        "comment": "",
+        "dataType": "bigint",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "23e5d644-99f7-5b3a-b0f1-b1739e5ef005": {
+        "id": "23e5d644-99f7-5b3a-b0f1-b1739e5ef005",
+        "tableId": "65cea627-187e-5692-99e0-2e69fef9b2c9",
+        "name": "avg_price_month",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "d104594a-cbf9-509a-a9b3-4bb8684ecadd": {
+        "id": "d104594a-cbf9-509a-a9b3-4bb8684ecadd",
+        "tableId": "65cea627-187e-5692-99e0-2e69fef9b2c9",
+        "name": "avg_price_year",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      },
+      "689ffba0-9522-5de9-a9a8-08d011a8b3c8": {
+        "id": "689ffba0-9522-5de9-a9a8-08d011a8b3c8",
+        "tableId": "65cea627-187e-5692-99e0-2e69fef9b2c9",
+        "name": "seasonal_index",
+        "comment": "",
+        "dataType": "numeric",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        }
+      }
+    },
+    "relationshipEntities": {
+      "7f4c405a-ae04-5909-8c21-1f8fc85d2d27": {
+        "id": "7f4c405a-ae04-5909-8c21-1f8fc85d2d27",
+        "identification": true,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "4fedc671-37e2-597c-8688-e940051722ce",
+          "columnIds": [
+            "c28981a2-93d0-52b6-b7e2-ba9dd9f67969",
+            "c92a609d-3d10-57c8-8050-2b8ad8818a96"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "e6f30c40-0988-5657-8db9-e77ce5d28b2a",
+          "columnIds": [
+            "90df698f-4de6-5212-a561-26e0ca543841",
+            "12d2d9fc-36ac-56ec-9b52-f2d9663dd1ac"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "8324278d-0a6b-51b7-beb4-c85037734c38": {
+        "id": "8324278d-0a6b-51b7-beb4-c85037734c38",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "e6f30c40-0988-5657-8db9-e77ce5d28b2a",
+          "columnIds": [
+            "90df698f-4de6-5212-a561-26e0ca543841",
+            "12d2d9fc-36ac-56ec-9b52-f2d9663dd1ac",
+            "ac550299-05bb-5467-b613-6ad0b8ee2263"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+          "columnIds": [
+            "2ad5f374-04b3-519d-9ede-2641bef82286",
+            "ef0a5d29-060c-5d26-8307-696acdbec225",
+            "f92bc449-963a-5629-af52-46da304910f9"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "4796aef2-39db-541e-b17e-afc3c0a06f30": {
+        "id": "4796aef2-39db-541e-b17e-afc3c0a06f30",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+          "columnIds": [
+            "458780f1-78f2-5967-8585-a48c6d332ea6",
+            "1c09b7a0-dc09-5ade-a8da-b9e5c813eb16",
+            "0d789fff-e72f-5007-89f2-e57b29ee1199"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+          "columnIds": [
+            "2ad5f374-04b3-519d-9ede-2641bef82286",
+            "ef0a5d29-060c-5d26-8307-696acdbec225",
+            "10760e5b-c48a-50f0-aa3a-9c7bbd610ab1"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "57615290-7490-526a-88f0-8b559fa1444b": {
+        "id": "57615290-7490-526a-88f0-8b559fa1444b",
+        "identification": true,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "4fedc671-37e2-597c-8688-e940051722ce",
+          "columnIds": [
+            "c28981a2-93d0-52b6-b7e2-ba9dd9f67969",
+            "c92a609d-3d10-57c8-8050-2b8ad8818a96"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+          "columnIds": [
+            "458780f1-78f2-5967-8585-a48c6d332ea6",
+            "1c09b7a0-dc09-5ade-a8da-b9e5c813eb16"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "bd53b998-fa3f-57d0-b458-5fc77148dfd5": {
+        "id": "bd53b998-fa3f-57d0-b458-5fc77148dfd5",
+        "identification": true,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "233a25dd-b553-510e-9daf-1fdb179bb4e9",
+          "columnIds": [
+            "458780f1-78f2-5967-8585-a48c6d332ea6",
+            "1c09b7a0-dc09-5ade-a8da-b9e5c813eb16",
+            "0d789fff-e72f-5007-89f2-e57b29ee1199"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "2ba8ae50-531e-55c1-8e54-c113afb943c5",
+          "columnIds": [
+            "fd094a0b-6f3a-53b1-adde-cc28c9a78c7e",
+            "f2fa9836-48bb-592f-b761-46c3c1e2e402",
+            "386e91ed-91bf-5a11-86ed-310e1ffdad96"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      },
+      "01cd5114-d511-51ff-98fc-3fab8031d4aa": {
+        "id": "01cd5114-d511-51ff-98fc-3fab8031d4aa",
+        "identification": true,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "fdb39390-a52c-5560-ac54-a4214e1bd712",
+          "columnIds": [
+            "2ad5f374-04b3-519d-9ede-2641bef82286",
+            "ef0a5d29-060c-5d26-8307-696acdbec225",
+            "bdc19f8e-1cc2-5778-a159-a652e6c085ca"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "78281ee5-ccaf-58b6-abf0-eaeb225ba8cf",
+          "columnIds": [
+            "177be077-dffe-5b38-9554-b64359b12273",
+            "48505bac-483d-5a39-8294-e80f01b189ad",
+            "7fb55682-88ab-5b21-ac43-3e6c89d6f9b9"
+          ],
+          "x": 0,
+          "y": 0,
+          "direction": 1
+        }
+      }
+    },
+    "indexEntities": {},
+    "indexColumnEntities": {},
+    "memoEntities": {
+      "9fa57e81-08b8-54b1-af4c-2f5ea0b3a6a1": {
+        "id": "9fa57e81-08b8-54b1-af4c-2f5ea0b3a6a1",
+        "value": "TourisStay database (PostgreSQL 16 + PostGIS)\n\nBLUE = dimension tables, ORANGE = fact tables, GREY = materialized views for Power BI.\nStar schema with composite natural keys (country, city, id): no surrogate keys.\nUnknown values are stored as NULL.\nLines = foreign keys (parent -> child).\n\nPipeline: ingest -> clean -> load (dims, staging) -> aggregate_calendar (fact_calendar_365)\n-> run_models + load_metrics (fact_listing_metrics) -> views.sql + refresh_views.",
+        "ui": {
+          "x": 1440,
+          "y": 80,
+          "zIndex": 100,
+          "width": 620,
+          "height": 300,
+          "color": ""
+        }
+      },
+      "40041e4b-5496-5506-8ded-9160e9912ab6": {
+        "id": "40041e4b-5496-5506-8ded-9160e9912ab6",
+        "value": "STAGING schema (not drawn): cleaned data exactly as the parquet files, no keys.\nUsed to rebuild fact_calendar_365; not part of the star schema.\n\n- staging.calendar_365: 18 columns\n- staging.listings: 95 columns\n- staging.neighbourhoods: 5 columns\n- staging.reviews: 8 columns",
+        "ui": {
+          "x": 1440,
+          "y": 860,
+          "zIndex": 101,
+          "width": 620,
+          "height": 240,
+          "color": ""
+        }
+      },
+      "5f7fb29c-39cc-55e6-96da-ed333f5de427": {
+        "id": "5f7fb29c-39cc-55e6-96da-ed333f5de427",
+        "value": "MATERIALIZED VIEWS for Power BI: read only from the tables above, refreshed with refresh_views.py, each with a unique index on its grain (key icons) so they refresh CONCURRENTLY. No geometry columns (GeoJSON text instead); medians are computed in Power BI.",
+        "ui": {
+          "x": 80,
+          "y": 1180,
+          "zIndex": 102,
+          "width": 1980,
+          "height": 110,
+          "color": ""
+        }
+      }
+    },
+    "tableGroupEntities": {}
+  },
+  "lww": {}
+}
